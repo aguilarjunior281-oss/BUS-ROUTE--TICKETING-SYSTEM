@@ -1,0 +1,130 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string passengerName;
+    string destination;
+    string departureTime;
+
+    int choice;
+    int quantity;
+    int price;
+    int subtotal;
+    int discountRate;
+    int discountAmount;
+    int total;
+    int payment;
+    int change;
+
+    char passengerType;
+    char confirm;
+
+    cout << "BUS ROUTE & TICKETING SYSTEM" << endl;
+
+    cout << "Enter Passenger Name: ";
+    getline(cin, passengerName);
+
+    cout << "\nAVAILABLE BUS ROUTES" << endl;
+    cout << "1. Manila - P150" << endl;
+    cout << "2. Baguio - P250" << endl;
+    cout << "3. Bataan - P200" << endl;
+
+    cout << "\nChoose Destination (1-3): ";
+    cin >> choice;
+
+    if (choice == 1) {
+        destination = "Manila";
+        price = 150;
+        departureTime = "8:00 AM";
+    }
+    else if (choice == 2) {
+        destination = "Baguio";
+        price = 250;
+        departureTime = "9:00 AM";
+    }
+    else if (choice == 3) {
+        destination = "Bataan";
+        price = 200;
+        departureTime = "10:00 AM";
+    }
+    else {
+        cout << "Invalid destination!" << endl;
+        return 0;
+    }
+
+    cout << "\nPassenger Type (S - Student, R - Regular): ";
+    cin >> passengerType;
+
+    if (passengerType == 'S' || passengerType == 's') {
+        discountRate = 20;
+    }
+    else if (passengerType == 'R' || passengerType == 'r') {
+        discountRate = 0;
+    }
+    else {
+        cout << "Invalid passenger type!" << endl;
+        return 0;
+    }
+
+    cout << "Enter Number of Tickets: ";
+    cin >> quantity;
+
+    if (quantity <= 0) {
+        cout << "Invalid ticket quantity!" << endl;
+        return 0;
+    }
+
+    subtotal = price * quantity;
+    discountAmount = subtotal * discountRate / 100;
+    total = subtotal - discountAmount;
+
+    cout << "\nBOOKING DETAILS" << endl;
+    cout << "Passenger: " << passengerName << endl;
+    cout << "Destination: " << destination << endl;
+    cout << "Departure Time: " << departureTime << endl;
+    cout << "Passenger Type: " << passengerType << endl;
+    cout << "Ticket Price: P" << price << endl;
+    cout << "Number of Tickets: " << quantity << endl;
+    cout << "Subtotal: P" << subtotal << endl;
+    cout << "Discount: P" << discountAmount << endl;
+    cout << "Total Payment: P" << total << endl;
+
+    cout << "\nConfirm Booking? (Y/N): ";
+    cin >> confirm;
+
+    if (confirm == 'Y' || confirm == 'y') {
+        cout << "Enter Payment Amount: P";
+        cin >> payment;
+
+        if (payment < total) {
+            cout << "Insufficient payment!" << endl;
+            cout << "Enter Payment Amount Again: P";
+            cin >> payment;
+        }
+
+        if (payment >= total) {
+            change = payment - total;
+
+            cout << "\nBOOKING CONFIRMED!" << endl;
+            cout << "Passenger: " << passengerName << endl;
+            cout << "Destination: " << destination << endl;
+            cout << "Departure Time: " << departureTime << endl;
+            cout << "Number of Tickets: " << quantity << endl;
+            cout << "Subtotal: P" << subtotal << endl;
+            cout << "Discount: P" << discountAmount << endl;
+            cout << "Total Payment: P" << total << endl;
+            cout << "Amount Paid: P" << payment << endl;
+            cout << "Change: P" << change << endl;
+            cout << "Thank you for booking!" << endl;
+        }
+        else {
+            cout << "Payment failed. Booking not completed." << endl;
+        }
+    }
+    else {
+        cout << "Booking Cancelled." << endl;
+    }
+
+    return 0;
+}
